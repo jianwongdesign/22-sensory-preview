@@ -24,19 +24,20 @@ async function openStudio() {
         const payload = new Uint8Array(await response.arrayBuffer());
         const bytes = await crypto.subtle.decrypt({name: 'AES-GCM', iv: payload.subarray(0, 12)}, key, payload.subarray(12));
         status.textContent = 'Preparing your studio visit…';
-        await client.startPlaygroundWeb({
+        const playground = await client.startPlaygroundWeb({
             iframe,
             remoteUrl: 'https://playground.wordpress.net/remote.html',
             blueprint: {
                 preferredVersions: {php: '8.3', wp: '7.2'},
                 landingPage: '/',
                 login: false,
-                steps: [{
-                    step: 'importWordPressFiles',
-                    wordPressFilesZip: new File([bytes], '22-sensory-studio.zip', {type: 'application/zip'})
-                }]
+                steps: []
             }
         });
+        await client.importWordPressFiles(playground, {
+            wordPressFilesZip: new File([bytes], '22-sensory-studio.zip', {type: 'application/zip'})
+        });
+        await playground.goTo('/');
         iframe.inert = false;
         loading.hidden = true;
     } catch (error) {
