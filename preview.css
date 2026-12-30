@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #f7f2ec; color: #333245; }
+body { font: 500 16px/1.5 system-ui, sans-serif; }
+iframe { display: block; border: 0; width: 100%; height: 100%; }
+.loading {
+    position: fixed; inset: 0; z-index: 1; display: grid; place-items: center; padding: 20px;
+    background: repeating-linear-gradient(90deg, transparent 0 20px, #b8e4d52d 20px 40px),
+                repeating-linear-gradient(0deg, transparent 0 20px, #b8e4d52d 20px 40px), #ebf5ee;
+}
+[hidden] { display: none !important; }
+.note { width: min(380px,100%); padding: 28px; border-radius: 20px; text-align: center; background: #fffcfa; box-shadow: 0 8px 32px #315c4c12; }
+h1 { font: italic 36px/1.12 Georgia, serif; color: #96345e; margin: 0; }
+p { margin: 14px 0; }
+progress { width: 75%; height: 8px; accent-color: #a23263; }
+a, button { color: #86254e; }
+button { padding: 10px 16px; font: inherit; border-radius: 24px; border: 1px solid currentColor; background: white; cursor: pointer; }
