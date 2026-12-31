@@ -11,7 +11,8 @@
     <style id="shell-style">body { margin:0; background:#f7f2ec; font:16px/1.5 system-ui,sans-serif; color:#60434b; }
 #opening { display:grid; justify-items:center; align-content:center; min-height:100svh; text-align:center; }
 h1 { margin:0; color:#a23263; font:italic 38px/1.2 Georgia,serif; }
-a,button { color:#86254e; }
+button { color:#86254e; }
+p:not(:empty) { max-width:36ch; padding:0 20px; }
 button { padding:10px 18px; border-radius:22px; font:inherit; background:white; border:1px solid currentColor; cursor:pointer; }
 p:empty { width:120px; height:4px; background:#eac4cb; overflow:hidden; border-radius:5px; }
 p:empty::after { content:""; display:block; width:50%; height:100%; background:#a23263; animation:slide .8s infinite alternate ease-in-out; }
@@ -23,11 +24,10 @@ p:empty::after { content:""; display:block; width:50%; height:100%; background:#
     <main id="opening">
         <h1>22 Sensory</h1>
         <p role="status"></p>
-        <a hidden href="https://github.com/jianwongdesign/22-sensory#review-the-website">Find the full link in the private repository</a>
         <button type="button" hidden>Try again</button>
         <noscript>Enable JavaScript to open this interactive preview.</noscript>
     </main>
-    <script type="module">const manifest={"common":"97d841659631981041f7.bin","hero":"7043ea354e20ab17b5b9.bin","home":"05dbfecae9f85de4b2d1.bin","product":"513dbd8d27a9c372baf5.bin","image70":"1e7cb51c5ae20612b86c.bin","image71":"9352055408388b36e931.bin","image72":"d5c28752d207ed029f94.bin","image73":"6a5de445fe2973633fc2.bin","image118":"199c74e5a87513d9c3c2.bin","image120":"2788bb298f231f7edd4f.bin","image121":"aaa35da9022da48da1d4.bin","image123":"dae4c3385b71c1f98f46.bin","image124":"91d06ca34967ddd79b0f.bin","image126":"b67c05607bfb535597d1.bin","image128":"ef5c426121633c2f8267.bin","image129":"50ebc487e16edddfe028.bin","image131":"3ab9db924db789d37064.bin","image132":"d8fc4118cfd28b5002a8.bin","image134":"15483dd9af513242b89e.bin","image135":"25c74792c185fbb1553e.bin","image137":"e4c6627316286d5eefd8.bin","image139":"9df90e2f14292b90674f.bin","image141":"0af5bd324a967beafcd4.bin","image142":"009c66b1217d9ebb75c5.bin","image144":"b74fa49dd36ef5e91d94.bin","image145":"164cc5f0f333791d0694.bin","image147":"4cfb74575abd31eed510.bin","image149":"19d0c16dc17408c43968.bin","image150":"ea9e2e2da9dca2085dd8.bin","image152":"c3c1717d305a10efab82.bin","image154":"b3b8954693048c7af865.bin","image156":"a0acc6ff4a35592b354e.bin","image157":"c5bf342eae1b0e16b2d1.bin","image159":"3b292f7f9d1d0e3590dd.bin","image160":"d10edfeb3897806117af.bin","image162":"08f0e709d35a432cef0a.bin","image164":"0467e72c48604b4bb6a4.bin","image166":"7655814bf596a49fdc65.bin","image168":"bc9e1fae006c46541fe1.bin","image169":"27235ed8c547f8745312.bin","image171":"fcab9841b4aae1607e59.bin","image173":"d97921fe7ab9e93e7f83.bin","image175":"990e1b63ad8961eac095.bin","image177":"b1c4963a1fcd84792118.bin","image179":"3ace6af49ee64d88e79f.bin","image180":"5838c2695ccc881d8aec.bin","image182":"4e248f55419eb823f1e7.bin","image184":"6f789dd3ccdf7be1ff6a.bin","image186":"4ef7758b1de55c597fc7.bin","image188":"18f3a69ede4a3201d05c.bin","image190":"a372b9b45363bf23c6b5.bin","image192":"835d80eaf752a7834a10.bin","image194":"06e3a6be1ab8a714c3f9.bin","image196":"4061d4ff4cfe3105eb96.bin","image198":"2d26c658e125615c76c3.bin","image200":"84b24d9ef9b2fb04f6d0.bin","image202":"b7b5831cbc5b30839d3d.bin","image204":"f33e44b1da43aaf3c20c.bin","image206":"0783888c29d698959e42.bin","image208":"4cf62e3ab42087cad302.bin","image210":"da3c3d94738de7d26972.bin","image212":"9ffe5881288c859246aa.bin","image214":"a976806057a2e4019ec9.bin","image216":"78e55dda07b82461b4ee.bin","image218":"aba0163fa95e695eeadc.bin"};
+    <script type="module">const manifest={"common":"b2369a1dff7f15fdadee.bin","hero":"d6b90c00fd272cdb947b.bin","home":"c8dd2d8b300f3a74364e.bin","product":"568c5b492e9e5d553c7e.bin","image70":"495d9c201070359399d7.bin","image71":"7ac74c9b5137d128740d.bin","image72":"77940fcbf30563ab8aa1.bin","image73":"23962e0064deff8d8829.bin","image110":"0b560b7b9ce6b5d3f3b6.bin","image111":"89870261fb5f1f5f9c8f.bin","image113":"330d472c0100576ba4a1.bin","image115":"92c8552a84014b8e14a9.bin","image117":"d907d969720921ca2a14.bin","image118":"2e7dc4d36b167c7d8987.bin","image119":"7b72d0e40100121f2437.bin","image120":"716b33459cd1cd2a1f72.bin","image121":"1d356cc6875b246cc240.bin","image122":"fe7eef6e6f1462355d85.bin","image123":"9dbb38bc4b24379e5dbb.bin","image124":"551aa38674e66cbd99fe.bin","image125":"5ee08df44d97e24d0549.bin","image126":"aaa8c44b7b9441935ef2.bin","image127":"4def0da28c1cba963279.bin","image128":"3df2d92a71d49471db34.bin","image129":"c6c0099c27a06eb0ba5d.bin","image130":"2094e918e5c878bff8c2.bin","image131":"ef9d4c33b4789009a222.bin","image132":"fd421d01212fdbbf9937.bin","image133":"38de8da7676a70a0fc6a.bin","image134":"2cfbd8ea09caa290479c.bin","image135":"f16ab0f2185d86a01d58.bin","image136":"644e6a043080b6d3a9a5.bin","image137":"b93a887bc4b2eb4ae04f.bin","image138":"170bd693addd16d2d18a.bin","image139":"b32d12fec0bcd8274062.bin","image140":"2e1e168c49f9d01cb13b.bin","image141":"07b5c3dcd68d5ba9dc65.bin","image142":"9f18f1b4fb8c463f49a4.bin","image143":"00c69e5c857958236c36.bin","image144":"e5c13237ece0ff122cd8.bin","image145":"d932fe11714103413cb7.bin","image146":"824d155068037161fd15.bin","image147":"4d9226a2eeea6230ff9d.bin","image148":"7086812638934097e629.bin","image149":"cec6343e3c59b810903f.bin","image150":"bd4e8a51058284f587df.bin","image151":"5461471ce674705d0075.bin","image152":"9f79c4c3f64f707ee6b6.bin","image153":"45e5a28931c1500a99ef.bin","image154":"d0593cdac99228e06b2f.bin","image155":"3d9a22f176ad4fbf1342.bin","image156":"19f8d6e08d1457e2e567.bin","image157":"330f94f159dcb2bbcfac.bin","image158":"9d7a074b9cdfbbaee2dc.bin","image159":"ce227b2da098375e3269.bin","image160":"2d602d45e4908e5c40c4.bin","image161":"291ae68e951d65237662.bin","image162":"11d641df6be9c3a65a96.bin","image163":"051b5495c063d195836c.bin","image164":"790198682cc7b469d341.bin","image165":"ac1b924fbe95500a6375.bin","image166":"974fd69cc221568b8f76.bin","image167":"793749d957d28badf0b7.bin","image168":"e82110f7aee11cdf2a4c.bin","image169":"732f921217ebb6513003.bin","image170":"c06e51e5c0a1a8d9877a.bin","image171":"1a1a6c6fa4d1c5bc8529.bin","image172":"32606ad54edc21292e14.bin","image173":"be15babfdb07f1aaf61f.bin","image174":"648b9a715277275be2f2.bin","image175":"da3afad59931ebd94fb0.bin","image176":"c412d02003ec31819101.bin","image177":"59324d0685b5b719032a.bin","image178":"fac6497e5a6dc75c284a.bin","image179":"96387bf35d3f113a2370.bin","image180":"51e03eb00be84d0ebdfb.bin","image181":"b1948cabff030d6e5f44.bin","image182":"b73cac7bddf94749e1c9.bin","image183":"44057b1d4f28832fe121.bin","image184":"520d1ffea139e73f172f.bin","image185":"e341a25f84478cb3d63e.bin","image186":"d0e493a8addd57e5eb20.bin","image187":"ff0686244b8c9122a23a.bin","image188":"fd504cad4eef599e6574.bin","image189":"9e3c8c374b866d71664b.bin","image190":"c86ecb9a05f8711477de.bin","image191":"24778f97ac29ec49fbf2.bin","image192":"f7589c7a0c33e9b1594c.bin","image193":"cbe4f3202626fc154282.bin","image194":"b3dc90f6175948fabbd7.bin","image195":"d8b740249bb018fdef73.bin","image196":"45920d33db694f00c695.bin","image197":"3a52819c5f0acef640d0.bin","image198":"5325b0c8a9bf3011971b.bin","image199":"13ad9ae81c5eb5397768.bin","image200":"f8ef3942d725cb997be4.bin","image201":"5c740ff37745d43dbcba.bin","image202":"d5fee4480a40b6551afd.bin","image203":"9dbc0376e851bb5b8b39.bin","image204":"5eda91066ff1bab0bf95.bin","image205":"4920de2ddfd98169c2bb.bin","image206":"9db3266c1cd58f64a978.bin","image207":"1d4b9c25da827b97c495.bin","image208":"d36054d54e586dea3d95.bin","image209":"37bd5d58689c4f51e7ca.bin","image210":"e1e34e57bc920d79ec57.bin","image211":"594bbedf000dc08cad81.bin","image212":"5ad379a2b49ef249d292.bin","image213":"153c30b7eae21c36ed35.bin","image214":"3fc8ce070e1e85fd38d7.bin","image215":"bb97dcdd548a8b1105c4.bin","image216":"1df531d8188037cef01b.bin","image217":"c65b47656e03db31d9cf.bin","image218":"65368428d07a457b0743.bin","image219":"be1b13df926bd9d3c0e1.bin"};
 // Only the HTML shell and encrypted files are public. The review key stays in the URL fragment.
 const token = new URLSearchParams(location.hash.slice(1)).get('open');
 const route = new URL(location.href).searchParams.get('page');
@@ -66,14 +66,22 @@ const visible = new IntersectionObserver(entries=>{
         hydrate(entry.target);
     }
 },{rootMargin:'300px'});
+// Full-size prints are shared by the detail view, the bag and the 3D viewer.
+// Only the selected print needs to download. The picker uses small swatches.
+async function resolveImage(src) {
+    if (!src.startsWith(pending)) return src;
+    const id=src.slice(pending.length);
+    const name='image'+id;
+    if (!blobs[id]) await load(manifest[name]?name:'home');
+    if (!blobs[id]) throw Error('Missing image');
+    return blobs[id];
+}
 async function hydrate(img) {
     const src = img.getAttribute('src');
     if (!src?.startsWith(pending)) return;
-    const id=src.slice(pending.length);
-    const name='image'+id;
     try {
-        if (!blobs[id]) await load(manifest[name]?name:'home');
-        if (img.getAttribute('src')===src && blobs[id]) img.src=blobs[id];
+        const url=await resolveImage(src);
+        if (img.getAttribute('src')===src) img.src=url;
     } catch {
         if (img.isConnected && img.getAttribute('src')===src) {
             img.alt='Photo unavailable. Tap to retry.';
@@ -101,6 +109,8 @@ async function openStudio() {
     document.head.append(style);
     const {start} = await import(objectURL(app.adapter,'text/javascript'));
     const data=start(app.pages,page,resolve,token);
+    window.s22Review ??= {};
+    window.s22Review.resolveImage=resolveImage;
     // The Everyday model uses the photo as its front panel, even when it is offscreen.
     if (page==='studio') window.s22Review.preparePhoto = async img=>{
         await hydrate(img);
@@ -135,12 +145,15 @@ async function openStudio() {
         }
     }
 }
+// A second visit in the same tab may change only the link fragment.
+window.addEventListener('hashchange',()=>{
+    if (new URLSearchParams(location.hash.slice(1)).get('open')!==token) location.reload();
+});
 openStudio().catch(error=>{
     const note=document.querySelector('#opening');
     if(!note)throw error;
     const access=error.name==='OperationError';
-    note.querySelector('p').textContent=access?'Open the full review link to visit the studio.':'The studio could not load. Please try again.';
-    note.querySelector('a').hidden=!access;
+    note.querySelector('p').textContent=access?'Please reopen the complete review link you received, including the part after #open=.':'The studio could not load. Please try again.';
     const retry=note.querySelector('button');
     retry.hidden=access;
     retry.onclick=()=>location.reload();
