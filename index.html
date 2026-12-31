@@ -8,20 +8,139 @@
     <meta name="theme-color" content="#F7F2EC">
     <title>22 Sensory · Design studio</title>
     <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="preview.css">
+    <style id="shell-style">body { margin:0; background:#f7f2ec; font:16px/1.5 system-ui,sans-serif; color:#60434b; }
+#opening { display:grid; justify-items:center; align-content:center; min-height:100svh; text-align:center; }
+h1 { margin:0; color:#a23263; font:italic 38px/1.2 Georgia,serif; }
+a,button { color:#86254e; }
+button { padding:10px 18px; border-radius:22px; font:inherit; background:white; border:1px solid currentColor; cursor:pointer; }
+p:empty { width:120px; height:4px; background:#eac4cb; overflow:hidden; border-radius:5px; }
+p:empty::after { content:""; display:block; width:50%; height:100%; background:#a23263; animation:slide .8s infinite alternate ease-in-out; }
+@keyframes slide { to { transform:translateX(100%); } }
+@media(prefers-reduced-motion:reduce){p:empty::after{animation:none}}
+</style>
 </head>
 <body>
-    <main class="loading" aria-live="polite">
-        <div class="note">
-            <h1>22 Sensory</h1>
-            <p id="status">Opening the design studio…</p>
-            <progress aria-label="Opening the storefront"></progress>
-            <a id="access" href="https://github.com/jianwongdesign/22-sensory#review-the-website" hidden>Open the link in the private repository</a>
-            <button type="button" hidden id="retry">Try again</button>
-            <noscript>Enable JavaScript to open this interactive preview.</noscript>
-        </div>
+    <main id="opening">
+        <h1>22 Sensory</h1>
+        <p role="status"></p>
+        <a hidden href="https://github.com/jianwongdesign/22-sensory#review-the-website">Find the full link in the private repository</a>
+        <button type="button" hidden>Try again</button>
+        <noscript>Enable JavaScript to open this interactive preview.</noscript>
     </main>
-    <iframe id="shop" title="22 Sensory storefront" allow="fullscreen" referrerpolicy="no-referrer"></iframe>
-    <script type="module" src="preview.js"></script>
+    <script type="module">const manifest={"common":"eec718a45a8d65ff2db0.bin","hero":"82e62e2f6f222fc498c5.bin","home":"331e8384ba3039825263.bin","product":"d3721e2c77f349ea05aa.bin","image70":"caa94d5f73ded54933fa.bin","image71":"473221510e6596ac6111.bin","image72":"2cd694de7719967d78a2.bin","image73":"cf8165e352c64a0ec504.bin","image118":"d7866342c755408b06e4.bin","image120":"602f9c984a9018b4ba98.bin","image121":"07def63fdecdc8847a05.bin","image123":"dd3e82734c9e5cbd96bf.bin","image124":"91e15458b3170c41f670.bin","image126":"7e9ee9718acf29b4c764.bin","image128":"dfd5f74344350ae4c6f5.bin","image129":"141b24e325bff4f0eaff.bin","image131":"3de64d3571de4d72543b.bin","image132":"365651a052691f055a2b.bin","image134":"4c8a5db2f59a3ce14d93.bin","image135":"e87925ef6a0065e70a00.bin","image137":"62e5e2e6d49790462705.bin","image139":"0a34f96f7ca6ce0ba4f6.bin","image141":"b488b4eb6455550954a1.bin","image142":"167d7392adbddc07aa17.bin","image144":"5d606a3de5225d0fd398.bin","image145":"82af2384279c40ad4588.bin","image147":"172320f6bc47fafac306.bin","image149":"7a0074708ebb2e35dcb4.bin","image150":"6a4247ed67cd2a5499b9.bin","image152":"732e04570175f9151515.bin","image154":"537750c7b22c9025828c.bin","image156":"656575adfe3cfcc6f1ef.bin","image157":"0fd02782430e3da77526.bin","image159":"ac1b16e3546b6f32475a.bin","image160":"cd6db0c5d34c2bb21a9d.bin","image162":"579435f70e3b72f74541.bin","image164":"47bb3f68c5797f4c4be7.bin","image166":"5073c3ea84fa590e2fc9.bin","image168":"11e8b897dda90b7975d9.bin","image169":"d3a01cdac2ee3dac1fb4.bin","image171":"234c8d33cb8456c2c68a.bin","image173":"6563010a3dcf356969ee.bin","image175":"f50dcefc6b6451a53cc5.bin","image177":"dac2a8755cae6487d0a6.bin","image179":"792a2f8cdaea7e9cfcf0.bin","image180":"f5b2e921080272f22fc8.bin","image182":"575409b8f2692f29778e.bin","image184":"df624486e6a1c83ab496.bin","image186":"37228e19e0a3ee187566.bin","image188":"bd83cbd7e794698d61b6.bin","image190":"e5a2de027f12850d556e.bin","image192":"b3257f841a20b2f4ed9f.bin","image194":"9cbe9d483321c135d973.bin","image196":"be10987da94235dca1a2.bin","image198":"8917cf06b0c074decbac.bin","image200":"6338721ac62524e560c6.bin","image202":"9e0d4c8bdc2901d0e235.bin","image204":"a459a07fd70127a49724.bin","image206":"2169cfdd9fd146d7b6f4.bin","image208":"1d6a71255674e9ee7b7f.bin","image210":"97371ed798d881e5c362.bin","image212":"e6b2f82810d9b21ad1af.bin","image214":"1529e0d784580b9704f1.bin","image216":"81fbb9d561fad5b93f00.bin","image218":"a273feec4317f0303a87.bin"};
+// Only the HTML shell and encrypted files are public. The review key stays in the URL fragment.
+const token = new URLSearchParams(location.hash.slice(1)).get('open');
+const route = new URL(location.href).searchParams.get('page');
+const page = ['studio','library','story','bag'].includes(route) ? route : 'home';
+const loaded = new Map();
+const blobs = {};
+const pending = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=#asset-';
+const objectURL = (data,type) => URL.createObjectURL(new Blob([data],{type}));
+const decode = encoded => Uint8Array.from(atob(encoded), ch=>ch.charCodeAt(0));
+let key;
+
+async function unpack(name) {
+    const response = await fetch(manifest[name], {cache:'force-cache', signal:AbortSignal.timeout(18000)});
+    if (!response.ok) throw Error('Review unavailable');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const raw = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+    const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const {app,viewer,...images} = await new Response(stream).json();
+    for (const [id,[type,content]] of Object.entries(images)) blobs[id]=objectURL(decode(content),type);
+    if (viewer) blobs.viewer=objectURL(resolve(viewer),'text/javascript');
+    return app;
+}
+function load(name) {
+    if (!loaded.has(name)) loaded.set(name,unpack(name).catch(error=>{loaded.delete(name);throw error;}));
+    return loaded.get(name);
+}
+function resolve(source) {
+    return source.replaceAll('@open@','#open='+token).replaceAll('@viewer@',blobs.viewer||'')
+        .replace(/@file(\d+)@/g,(_,id)=>blobs[id] || pending+id);
+}
+
+// Individual client photos and rendered print proofs are fetched when their image becomes visible.
+const visible = new IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting) {
+        visible.unobserve(entry.target);
+        hydrate(entry.target);
+    }
+},{rootMargin:'300px'});
+async function hydrate(img) {
+    const src = img.getAttribute('src');
+    if (!src?.startsWith(pending)) return;
+    const id=src.slice(pending.length);
+    const name='image'+id;
+    try {
+        if (!blobs[id]) await load(manifest[name]?name:'home');
+        if (img.getAttribute('src')===src && blobs[id]) img.src=blobs[id];
+    } catch {
+        if (img.isConnected && img.getAttribute('src')===src) {
+            img.alt='Photo unavailable. Tap to retry.';
+            img.addEventListener('click',()=>hydrate(img),{once:true});
+        }
+    }
+}
+function watch(node) {
+    if (node.nodeType!==1) return;
+    const imgs=node.matches('img')?[node]:node.querySelectorAll('img');
+    for(const img of imgs) if (img.src.startsWith(pending)) visible.observe(img);
+}
+function installScript(source) {
+    const script=document.createElement('script');
+    script.textContent=source;
+    document.body.append(script);
+}
+async function openStudio() {
+    if(!/^[\w-]{43}$/.test(token || '')) throw new DOMException('Missing key','OperationError');
+    key=await crypto.subtle.importKey('raw',decode(token.replace(/-/g,'+').replace(/_/g,'/')),'AES-GCM',false,['decrypt']);
+    const [app]=await Promise.all([load('common'),load(page==='home'?'hero':'product')]);
+    const style = document.createElement('style');
+    const applyCSS=()=>{style.textContent=resolve(app.css+(app.styles[page]||''));};
+    applyCSS();
+    document.head.append(style);
+    const {start} = await import(objectURL(app.adapter,'text/javascript'));
+    const data=start(app.pages,page,resolve,token);
+    document.title=data.title;
+    document.body.className=data.body;
+    document.body.replaceChildren(data.content);
+    document.querySelector('#shell-style').remove();
+    new MutationObserver(records=>{
+        for(const record of records) {
+            if(record.type==='attributes') watch(record.target);
+            else record.addedNodes.forEach(watch);
+        }
+    }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+    watch(document.body);
+    installScript(app.studio);
+    if(page==='library') installScript(app.album);
+    if(page==='bag') installScript(app.bag);
+    const section=new URL(location.href).searchParams.get('section');
+    if(section)document.getElementById(section)?.scrollIntoView();
+    if(page==='home'){
+        load('home').then(()=>{
+            applyCSS();
+            for(const el of document.querySelectorAll('.sewing-props')) {
+                el.style.cssText=el.style.cssText.replace(/data:image\/gif;base64,[^#]+#asset-(\d+)/g,(_,id)=>blobs[id]);
+            }
+        }).catch(()=>{});
+        if(!navigator.connection?.saveData) {
+            const warm=()=>fetch(manifest.product,{cache:'force-cache',priority:'low'}).then(r=>r.arrayBuffer()).catch(()=>{});
+            setTimeout(warm,1400);
+        }
+    }
+}
+openStudio().catch(error=>{
+    const note=document.querySelector('#opening');
+    if(!note)throw error;
+    const access=error.name==='OperationError';
+    note.querySelector('p').textContent=access?'Open the full review link to visit the studio.':'The studio could not load. Please try again.';
+    note.querySelector('a').hidden=!access;
+    const retry=note.querySelector('button');
+    retry.hidden=access;
+    retry.onclick=()=>location.reload();
+    if(!access)console.error(error);
+});
+</script>
 </body>
 </html>
