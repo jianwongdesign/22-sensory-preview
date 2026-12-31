@@ -5,7 +5,7 @@ const retry = document.querySelector('#retry');
 const iframe = document.querySelector('#shop');
 
 async function loadSnapshot(key) {
-    const response = await fetch('storefront.bin');
+    const response = await fetch('storefront.bin', {cache: 'no-cache'});
     if (!response.ok) throw new Error('Download failed');
     const length = Number(response.headers.get('Content-Length'));
     let payload;
